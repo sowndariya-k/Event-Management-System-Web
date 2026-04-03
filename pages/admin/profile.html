@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile – Admin | SyncEvent</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<div id="app-navbar"></div>
+<div class="sidebar-backdrop" id="sb-backdrop" onclick="closeSidebar()"></div>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-user">
+      <div class="sb-avatar" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)" id="sb-init">A</div>
+      <div class="sb-name" id="sb-name">Admin</div>
+      <div class="sb-role">Administrator</div>
+    </div>
+    <nav>
+      <div class="sb-section"><div class="sb-sec-label">Overview</div>
+        <a class="sb-link" href="dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+      </div>
+      <div class="sb-section"><div class="sb-sec-label">Management</div>
+        <a class="sb-link" href="user-management.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>User Management</a>
+        <a class="sb-link" href="organizer-approval.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>Organizer Approvals</a>
+        <a class="sb-link" href="events.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Event Management</a>
+        <a class="sb-link" href="event-approvals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Event Approvals</a>
+        <a class="sb-link" href="tickets-registrations.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z"/></svg>Tickets &amp; Registrations</a>
+        <a class="sb-link" href="payments-revenue.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Payments &amp; Revenue</a>
+      </div>
+      <div class="sb-section"><div class="sb-sec-label">Configuration</div>
+        <a class="sb-link" href="categories.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>Categories</a>
+        <a class="sb-link" href="venues.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Venues</a>
+        <a class="sb-link" href="offers.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/></svg>Offers</a>
+      </div>
+      <div class="sb-section"><div class="sb-sec-label">Analytics</div>
+        <a class="sb-link" href="reports.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Reports &amp; Analytics</a>
+        <a class="sb-link" href="feedback-moderation.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+        <a class="sb-link" href="notifications.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Notifications</a>
+      </div>
+      <div class="sb-section">
+        <a class="sb-link active" href="profile.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+        <a class="sb-link sb-danger" href="#" onclick="DB.logout();return false;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+    <button class="sb-toggle" onclick="openSidebar()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>Menu</button>
+    <div class="dash-head">
+      <h1>My Profile</h1>
+      <p>View and update your administrator account details</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start" id="profile-grid">
+      <!-- Avatar card -->
+      <div class="card" style="padding:28px;text-align:center">
+        <div id="profile-avatar" style="width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:2rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">A</div>
+        <div id="profile-name" style="font-weight:700;font-size:1.1rem"></div>
+        <div style="font-size:.78rem;color:var(--indigo);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-top:4px">Administrator</div>
+        <div id="profile-email" style="font-size:.82rem;color:var(--text-muted);margin-top:6px"></div>
+        <div id="profile-phone" style="font-size:.82rem;color:var(--text-muted);margin-top:4px"></div>
+      </div>
+
+      <!-- Edit form -->
+      <div class="card" style="padding:28px">
+        <h3 style="margin-bottom:22px">Edit Profile</h3>
+        <form id="profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="form-control" id="f-name" type="text" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input class="form-control" id="f-email" type="email" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input class="form-control" id="f-phone" type="tel">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date of Birth</label>
+              <input class="form-control" id="f-dob" type="date">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">New Password <span style="color:var(--text-muted);font-weight:400">(leave blank to keep current)</span></label>
+            <input class="form-control" id="f-pw" type="password" placeholder="••••••••">
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px">
+            <button class="btn btn-primary" type="submit">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="app-footer"></div>
+<script src="../../data/db.js"></script>
+<script src="../../js/components.js"></script>
+<script>
+function openSidebar() { document.getElementById('sidebar').classList.add('mobile-open'); document.getElementById('sb-backdrop').classList.add('open'); }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('mobile-open'); document.getElementById('sb-backdrop').classList.remove('open'); }
+
+let currentUser;
+document.addEventListener('DOMContentLoaded', () => {
+  currentUser = DB.currentUser();
+  if (!currentUser || currentUser.role_id != 1) { location.href = '../auth/login.html'; return; }
+
+  // Sidebar
+  document.getElementById('sb-name').textContent = currentUser.full_name;
+  document.getElementById('sb-init').textContent = currentUser.full_name.charAt(0).toUpperCase();
+
+  // Profile card
+  document.getElementById('profile-avatar').textContent = currentUser.full_name.charAt(0).toUpperCase();
+  document.getElementById('profile-name').textContent   = currentUser.full_name;
+  document.getElementById('profile-email').textContent  = currentUser.email;
+  document.getElementById('profile-phone').textContent  = currentUser.phone || '';
+
+  // Form pre-fill
+  document.getElementById('f-name').value  = currentUser.full_name;
+  document.getElementById('f-email').value = currentUser.email;
+  document.getElementById('f-phone').value = currentUser.phone || '';
+  document.getElementById('f-dob').value   = currentUser.dob || '';
+
+  // Responsive grid
+  if (window.innerWidth < 720) {
+    document.getElementById('profile-grid').style.gridTemplateColumns = '1fr';
+  }
+
+  document.getElementById('profile-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const updates = {
+      full_name: document.getElementById('f-name').value,
+      email:     document.getElementById('f-email').value,
+      phone:     document.getElementById('f-phone').value,
+      dob:       document.getElementById('f-dob').value,
+    };
+    const pw = document.getElementById('f-pw').value;
+    if (pw) updates.password = pw;
+
+    DB.update('users', currentUser.id, updates);
+    // Update session
+    const updated = DB.findById('users', currentUser.id);
+    localStorage.setItem('current_user', JSON.stringify(updated));
+
+    document.getElementById('profile-name').textContent  = updates.full_name;
+    document.getElementById('profile-email').textContent = updates.email;
+    document.getElementById('profile-phone').textContent = updates.phone;
+    document.getElementById('profile-avatar').textContent = updates.full_name.charAt(0).toUpperCase();
+    document.getElementById('sb-name').textContent        = updates.full_name;
+    document.getElementById('sb-init').textContent        = updates.full_name.charAt(0).toUpperCase();
+
+    showToast('Profile saved successfully!', 'success');
+  });
+});
+</script>
+</body>
+</html>
