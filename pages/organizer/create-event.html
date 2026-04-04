@@ -66,7 +66,15 @@
 
         <div class="form-group"><label class="form-label">Description *</label><textarea id="ev-desc" class="form-control" rows="4" required placeholder="Describe your event details, audience, and highlights"></textarea></div>
 
-        <div class="form-group"><label class="form-label">Cover Image URL</label><input type="url" id="ev-img" class="form-control" placeholder="https://..."><p class="form-hint">If empty, a default event image will be used.</p></div>
+        <div class="form-group">
+          <label class="form-label">Cover Image</label>
+          <input type="file" id="ev-img-file" class="form-control" accept="image/*">
+          <input type="hidden" id="ev-img">
+          <p class="form-hint">Choose an image file from your system. If you do not select one, a default event image will be used.</p>
+          <div id="ev-img-preview-wrap" class="hidden" style="margin-top:12px">
+            <img id="ev-img-preview" alt="Selected cover preview" style="width:100%;max-width:320px;height:180px;object-fit:cover;border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow-sm)">
+          </div>
+        </div>
 
         <div class="card" style="padding:16px;margin-top:12px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -107,10 +115,25 @@ function addTicketRow(ticket = null) {
   row.className = 'form-row';
   row.style.marginBottom = '10px';
   row.innerHTML = `
-    <div class="form-group" style="margin:0"><label class="form-label">Ticket Type *</label><input type="text" class="form-control tk-type" value="${ticket?.ticket_type || ''}" placeholder="e.g. VIP" required></div>
+    <div class="form-group" style="margin:0"><label class="form-label">Ticket Type *</label><select class="form-control tk-type" required><option value="">Select Ticket Type</option><option value="General" ${ticket?.ticket_type === 'General' ? 'selected' : ''}>General</option><option value="VIP" ${ticket?.ticket_type === 'VIP' ? 'selected' : ''}>VIP</option><option value="Delegate" ${ticket?.ticket_type === 'Delegate' ? 'selected' : ''}>Delegate</option></select></div>
     <div class="form-group" style="margin:0"><label class="form-label">Price (INR) *</label><input type="number" class="form-control tk-price" min="0" step="0.01" value="${ticket?.price || ''}" required></div>
     <div class="form-group" style="margin:0"><label class="form-label">Quantity *</label><div style="display:flex;gap:8px"><input type="number" class="form-control tk-qty" min="1" value="${ticket?.total_quantity || ''}" required><button type="button" class="btn btn-soft-danger" onclick="this.closest('.form-row').remove()">Remove</button></div></div>`;
   document.getElementById('ticket-entries').appendChild(row);
+}
+
+function setImagePreview(src) {
+  const wrap = document.getElementById('ev-img-preview-wrap');
+  const img = document.getElementById('ev-img-preview');
+  const hidden = document.getElementById('ev-img');
+  if (!src) {
+    hidden.value = '';
+    wrap.classList.add('hidden');
+    img.removeAttribute('src');
+    return;
+  }
+  hidden.value = src;
+  img.src = src.startsWith('assets/') ? `../../${src}` : src;
+  wrap.classList.remove('hidden');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -130,6 +153,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const editId = new URLSearchParams(location.search).get('edit');
+  document.getElementById('ev-img-file').addEventListener('change', (event) => {
+    const [file] = event.target.files || [];
+    if (!file) {
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => setImagePreview(String(reader.result || ''));
+    reader.readAsDataURL(file);
+  });
+
   if (editId) {
     const e = DB.findById('events', editId);
     if (e) {
@@ -143,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('ev-cap').value = e.capacity || '';
       document.getElementById('ev-price').value = e.price || '';
       document.getElementById('ev-desc').value = e.description || '';
-      document.getElementById('ev-img').value = e.image || '';
+      setImagePreview(e.image || '');
 
       const tk = DB.get('tickets').filter(t => t.event_id == e.id);
       if (tk.length) tk.forEach(t => addTicketRow(t));
@@ -155,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
   addTicketRow({ ticket_type: 'General' });
 });
 
-document.getElementById('create-event-form').addEventListener('submit', (ev) => {
+document.getElementById('create-event-form').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const user = DB.currentUser();
   const editId = Number(document.getElementById('edit-id').value || 0);

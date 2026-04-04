@@ -48,14 +48,19 @@
   padding: 24px;
   box-shadow: var(--shadow-sm);
 }
+.about-accent-band {
+  background:
+    radial-gradient(circle at top left, rgba(99,102,241,.16), transparent 40%),
+    linear-gradient(135deg, #eef2ff 0%, #fdf2f8 100%);
+}
 .value-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 18px;
 }
 .value-item {
-  background: #fff;
-  border: 1px solid var(--border);
+  background: rgba(255,255,255,.86);
+  border: 1px solid rgba(99,102,241,.12);
   border-radius: var(--r-lg);
   padding: 20px;
 }
@@ -77,7 +82,17 @@
   </div>
 </section>
 
-<section class="section" style="background:#fff">
+<section style="background:#fff;padding:18px 0 0">
+  <div class="container">
+    <div class="page-breadcrumb" style="margin-bottom:0">
+      <a href="../../index.html">Home</a>
+      <span class="crumb-sep">›</span>
+      <span>About</span>
+    </div>
+  </div>
+</section>
+
+<section class="section about-accent-band">
   <div class="container">
     <div class="sec-head">
       <h2>Our mission</h2>
@@ -96,7 +111,7 @@
   </div>
 </section>
 
-<section class="section" style="background:var(--gray-50)">
+<section class="section" style="background:#fff">
   <div class="container">
     <div class="sec-head">
       <h2>What drives us</h2>

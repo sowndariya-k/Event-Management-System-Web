@@ -48,10 +48,6 @@
           <h1 id="greet">Dashboard</h1>
           <p>Overview of your events and performance</p>
         </div>
-        <a href="create-event.html" class="btn btn-primary">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Create Event
-        </a>
       </div>
 
       <div class="stats-row" id="stat-cards"></div>
@@ -120,7 +116,7 @@
       No events yet. <a href="create-event.html" style="color:var(--indigo);font-weight:600">Create your first event →</a>
     </div>`;
       } else {
-        grid.innerHTML = myEvents.slice(-6).reverse().map(e => {
+        grid.innerHTML = myEvents.slice(-4).reverse().map(e => {
           const imgSrc = String(e.image || '');
           const resolvedImg = imgSrc.startsWith('assets/') ? `../../${imgSrc}` : imgSrc;
           const cat = DB.findById('categories', e.category_id);
